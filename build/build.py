@@ -104,6 +104,7 @@ def page(folder, start, title, desc, ogimg, ogalt):
 <meta name="keywords" content="{KEYWORDS}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="naver-site-verification" content="ac5804994360720ee1ff4a7de1af9a650e8bdc6e">
+<meta name="google-site-verification" content="xt-_A2QMPUTX8eq6BL774ZXhmoUwEh2tvBlbz2Qj-jw">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="로우카 쉐어하우스">
