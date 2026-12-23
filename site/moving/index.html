@@ -238,6 +238,7 @@ a.photo:hover img,a:hover > .photo img{transform:scale(1.03)}
 .guide-col h3{font-size:17px;font-weight:500;margin-bottom:14px}
 .spec dd small{display:inline-block;color:var(--text-light);font-size:12px;border:1px solid var(--line);padding:0 6px;margin-left:8px;vertical-align:1px}
 .spec .rent{font-weight:500}
+.spec a.u{text-decoration:underline;text-underline-offset:3px}
 .spec .dd-note{font-size:13px;color:var(--text-light)}
 .notice-lead{border:1px solid var(--text);padding:28px 30px;margin-bottom:48px;display:grid;gap:12px;text-align:center}
 .nl-title{font-size:17px;font-weight:500}
@@ -285,10 +286,18 @@ a.photo:hover img,a:hover > .photo img{transform:scale(1.03)}
 .check-dates input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;box-sizing:border-box;display:block;line-height:44px;text-align:left}
 .check-dates input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .date-wrap{position:relative;display:block;min-width:0}
-.ios .date-wrap.empty::after{content:"날짜 선택";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text-light);pointer-events:none}
+.date-wrap .dv{display:none}
+/* 휴대폰·아이패드: 브라우저마다 날짜 칸 너비가 제멋대로라, 칸은 직접 그리고 진짜 입력칸은 투명하게 덮어요 */
+@media (max-width:640px){.date-wrap{height:44px;border:1px solid var(--line);background:var(--bg);overflow:hidden;width:100%}.date-wrap:focus-within{border-color:var(--text)}.date-wrap .dv{display:block;padding:0 12px;line-height:42px;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.date-wrap.empty .dv{color:var(--text-light)}.check-dates .date-wrap input{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;border:0;padding:0;margin:0}}
+.ios .date-wrap{height:44px;border:1px solid var(--line);background:var(--bg);overflow:hidden;width:100%}.ios .date-wrap:focus-within{border-color:var(--text)}.ios .date-wrap .dv{display:block;padding:0 12px;line-height:42px;font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ios .date-wrap.empty .dv{color:var(--text-light)}.ios .check-dates .date-wrap input{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;border:0;padding:0;margin:0}
 .tilde{color:var(--text-light)}
 .hint{font-size:12.5px;color:var(--text-light)}
 .check-list{list-style:none;padding:0;margin:0}
+.rent-box{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;background:var(--bg-soft);padding:16px 18px;margin-top:16px}
+.rent-box .rb-price{margin:0;font-size:17px;font-weight:600;color:var(--text);white-space:nowrap}
+.rent-box .rb-price small{font-size:12.5px;font-weight:400;color:var(--text-light);margin-right:6px}
+.rent-box .rb-note{margin:0;font-size:13px;line-height:1.7;color:var(--text-mid)}
+.rent-box .rb-note span{display:block}
 .check-list li{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14px}
 .check-list li.empty{display:block;text-align:center;color:var(--text-light);padding:28px 0}
 .check-list .nm{font-size:16px;font-weight:500;border-bottom:1px solid transparent}
@@ -615,7 +624,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 [id]{scroll-margin-top:84px}
 </style>
 </head>
-<body data-start="for-moving" data-root="../">
+<body data-start="for-moving" data-root="../" class="">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../">LOWCA<span>로우카 쉐어하우스</span></a>
@@ -757,7 +766,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
       <div class="cal-wrap">
         <div class="cal-pick" id="calPick"></div>
         <div class="cal-head">
-          <button class="arrow" id="prevM" type="button" aria-label="이전 달" disabled="">‹</button>
+          <button class="arrow" id="prevM" type="button" aria-label="이전 달">‹</button>
           <h3 id="monthLabel" aria-live="polite"></h3>
           <button class="arrow" id="nextM" type="button" aria-label="다음 달">›</button>
         </div>
@@ -779,7 +788,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
           <h3>비용</h3>
           <dl class="spec">
             <div><dt>보증금</dt><dd>10~30만&nbsp;원</dd></div>
-            <div><dt>임대료</dt><dd><b class="rent">한 달 기준 약 40~65만&nbsp;원</b><small>예시 금액이에요</small><br>지내시는 기간에 따라 임대료를 인하해 드려요<br>주 단위 임대료 및 장기 이용 관련 정확한 임대료는 따로 문의해 주세요</dd></div>
+            <div><dt>임대료</dt><dd>지내시는 기간에 따라 달라져요<br><a class="u" href="../#availability">입주 가능일</a>에서 기간을 고르시면 보여요</dd></div>
             <div><dt>임대료 포함 항목</dt><dd>공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품(휴지, 세제류 등), 공용 복합기(출력, 스캔, 복사 등) 사용</dd></div>
             <div><dt>기타</dt><dd>필요 시 24인치 사무용 모니터를 대여해 드려요</dd></div>
           </dl>
@@ -806,9 +815,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
       <div class="check-box">
         <p class="check-lead"><span class="ln">입주일과 퇴거일을 고르면 그 기간에 입주할 수 있는 방이 보여요</span> <span class="ln">마음에 드는 방을 선택한 뒤 카카오톡으로 편하게 문의해 주세요</span></p>
         <div class="check-dates">
-          <label for="fIn">입주일</label><span class="date-wrap empty"><input type="date" id="fIn" min="2026-12-20"></span>
+          <label for="fIn">입주일</label><span class="date-wrap empty"><span class="dv" aria-hidden="true">날짜 선택</span><input type="date" id="fIn" min="2026-12-23"></span>
           <span class="tilde">~</span>
-          <label for="fOut">퇴거일</label><span class="date-wrap empty"><input type="date" id="fOut" min="2026-12-26"></span>
+          <label for="fOut">퇴거일</label><span class="date-wrap empty"><span class="dv" aria-hidden="true">날짜 선택</span><input type="date" id="fOut" min="2026-12-29"></span>
           <span class="hint" id="nights"></span>
           <span class="row-break" aria-hidden="true"></span>
           <label for="fGender">성별</label><select id="fGender"><option value="">선택</option><option>여성</option><option>남성</option></select>
@@ -817,6 +826,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
         </div>
         <p class="min-note" id="minNote" hidden="">최소 6박부터 최대 6개월까지 계약하실 수 있어요<br>기간을 다시 선택해 주세요</p>
         <ul class="check-list" id="checkList"></ul>
+        <div id="checkRent"></div>
         <div class="kakao" id="kakaoBox">
           <p class="kakao-lead">아래 내용을 보내 주시면 임대료와 계약 내용을 안내해 드릴게요</p>
           <pre class="kakao-msg" id="kakaoMsg"></pre>
@@ -941,7 +951,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
     <div class="stay-photos"><span class="photo"><img src="../images/living-2.jpg" alt="강릉 쉐어하우스 로우카 강릉 이주 준비 · 임시 거주 사진 1" loading="eager"></span><span class="photo"><img src="../images/jeumeu-1.jpg" alt="강릉 쉐어하우스 로우카 강릉 이주 준비 · 임시 거주 사진 2" loading="lazy"></span><span class="photo"><img src="../images/kitchen-4.jpg" alt="강릉 쉐어하우스 로우카 강릉 이주 준비 · 임시 거주 사진 3" loading="lazy"></span></div>
     <div class="who"><div class="who-item"><p class="en">BEFORE</p><h3>이사 전 임시 거주</h3><p>강릉에 집을 구하는 동안, 입주 날짜가 비는 기간에 잠시 지내기 좋아요</p></div><div class="who-item"><p class="en">LIGHT</p><h3>가벼운 계약</h3><p>보증금은 10~30만&nbsp;원이고, 최소 6박부터 최대 6개월까지 이사 일정에 맞춰 계약할 수 있어요</p></div><div class="who-item"><p class="en">BASE</p><h3>강릉역에서 5분, 정착의 시작</h3><p>강릉역에서 걸어서 5분 거리라 이사 전후로 오가기 편하고, 강릉시청은 차로 약 8분 거리예요</p></div><div class="who-item"><p class="en">INCLUDED</p><h3>공과금 · 인터넷 포함</h3><p>공과금과 관리비, 인터넷까지 임대료에 포함되어 있어 정착 준비 중에도 부담이 적어요</p></div></div>
     <div class="stay-cols">
-      <div><h2 class="stay-h">한눈에 보기</h2><dl class="spec"><div><dt>이용 기간</dt><dd>최소 6박 ~ 최대 6개월<br>이사 일정, 인테리어 기간에 맞춰 계약해요</dd></div><div><dt>보증금</dt><dd>10~30만&nbsp;원</dd></div><div><dt>임대료</dt><dd>한 달 기준 약 40~65만&nbsp;원 (예시 금액)<br>지내시는 기간에 따라 인하해 드려요</dd></div><div><dt>임대료 포함</dt><dd>공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품</dd></div></dl></div>
+      <div><h2 class="stay-h">한눈에 보기</h2><dl class="spec"><div><dt>이용 기간</dt><dd>최소 6박 ~ 최대 6개월<br>이사 일정, 인테리어 기간에 맞춰 계약해요</dd></div><div><dt>보증금</dt><dd>10~30만&nbsp;원</dd></div><div><dt>임대료</dt><dd>지내시는 기간에 따라 달라져요<br>입주 가능일에서 기간을 고르시면 보여요</dd></div><div><dt>임대료 포함</dt><dd>공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품</dd></div></dl></div>
       <div><h2 class="stay-h">자주 묻는 질문</h2><div class="faq-home"><details class="faq-item"><summary>강릉으로 이사 오기 전 집 구하는 동안 지낼 수 있나요?</summary><div class="a"><p><span class="ln">네, 강릉 이주를 준비하는 동안 임시로 지내기 좋아요</span> <span class="ln">보증금은 10~30만 원이고, 최소 6박부터 최대 6개월까지 이사 일정에 맞춰 계약하실 수 있어요</span> <span class="ln">강릉역에서 걸어서 5분 거리라 이사 준비로 오가기도 편해요</span></p></div></details><details class="faq-item"><summary>며칠부터 지낼 수 있나요?</summary><div class="a"><p><span class="ln">최소 6박부터 최대 6개월까지 계약하실 수 있어요</span> <span class="ln">일주일 살기, 한 달 살기, 실습·출장·이주 준비·학기 일정에 맞춰 편하게 정해 주세요</span></p></div></details><details class="faq-item"><summary>임대료 말고 따로 드는 비용이 있나요?</summary><div class="a"><p><span class="ln">공과금(전기·수도·난방)과 관리비, 인터넷, 공용 비품, 공용 복합기 사용까지 모두 임대료에 포함되어 있어요</span> <span class="ln">입주하실 때 보증금 10~30만&nbsp;원만 따로 준비해 주시면 돼요</span> <span class="ln">공과금은 평균 사용량을 크게 넘을 때만 초과분을 따로 안내해 드리고, 내 집처럼 사용해 주시면 초과되지 않아요 :)</span></p></div></details><details class="faq-item"><summary>한 달 넘게 지내면 임대료는 어떻게 내나요?</summary><div class="a"><p><span class="ln">첫 달 임대료와 보증금을 입금하시면 입주가 확정돼요</span> <span class="ln">그다음부터는 입주하신 날을 기준으로 매월 임대료를 입금해 주시면 돼요</span></p></div></details><details class="faq-item"><summary>보증금은 언제 돌려받나요?</summary><div class="a"><p><span class="ln">퇴거하실 때 방 상태를 함께 확인한 뒤 돌려 드려요</span> <span class="ln">자세한 내용은 계약할 때 차근차근 안내해 드릴게요</span></p></div></details></div></div>
     </div>
     <h2 class="stay-h">방 둘러보기</h2>
@@ -1369,6 +1379,9 @@ function renderPickBar() {
   }));
   $("#calPick").querySelector(".cp-reset").addEventListener("click", () => { pickedByUser = false; pickedEnd = ""; pickedDay = TODAY; renderCal(); renderPicked(); });
 }
+// 입주일과 퇴거일을 고른 경우에만 보여 주는 임대료 안내
+const RENT = "40~70만\u00a0원";
+const rentBox = () => `<div class="rent-box"><p class="rb-price"><small>한 달 기준</small>${RENT}</p><p class="rb-note"><span>기간이 길어지면 임대료를 인하해 드려요</span><span>관리비·공과금이 모두 포함되어 추가 비용이 없어요</span></p></div>`;
 // 방 하나의 상태 문구 (달력 아래와 CHECK 목록에서 함께 써요)
 function roomStatus(room, total, free, inK, outK, single) {
   const ok = free > 0;
@@ -1402,7 +1415,7 @@ function renderPicked() {
   $("#picked").innerHTML = `<h4>${head}</h4>${note}<ul>${list.map(({ room, total, free }) => {
     const ok = free > 0;
     return `<li class="${ok ? "" : "off"}"><span><a href="${link("room-" + room.id)}">${room.name}</a> <small>${room.type}</small></span><span class="s ${ok ? "y" : "n"}">${roomStatus(room, total, free, pickedDay, outK, !range)}</span></li>`;
-  }).join("")}</ul><div class="picked-go"><button class="line-btn" type="button" id="pickGo">${range ? "이 기간으로 입주 문의하기" : "이 날짜로 입주 문의하기"}</button></div>`;
+  }).join("")}</ul>${range && !tooShort && !tooLong ? rentBox() : ""}<div class="picked-go"><button class="line-btn" type="button" id="pickGo">${range ? "이 기간으로 입주 문의하기" : "이 날짜로 입주 문의하기"}</button></div>`;
   $("#pickGo").addEventListener("click", () => {
     $("#fIn").value = pickedDay; onDates();
     if (range && !tooShort && !tooLong) { $("#fOut").value = pickedEnd; onDates(); }
@@ -1442,6 +1455,7 @@ function renderCheck() {
       const id = b.dataset.room; wanted.clear(); if (id) wanted.add(id); renderCheck();
     }));
   }
+  $("#checkRent").innerHTML = valid && n >= CONFIG.MIN_DAYS && n <= CONFIG.MAX_DAYS ? rentBox() : "";
   $("#fRoom").value = [...wanted][0] || "";
   const names = ROOMS.filter((r) => wanted.has(r.id)).map((r) => r.name + (r.type.includes("셰어") ? "(셰어룸)" : ""));
   $("#kakaoMsg").textContent = [
@@ -1455,7 +1469,11 @@ function renderCheck() {
 }
 function onDates() {
   const fin = $("#fIn"), fout = $("#fOut");
-  [fin, fout].forEach((i) => i.parentNode.classList.toggle("empty", !i.value));
+  [fin, fout].forEach((i) => {
+    i.parentNode.classList.toggle("empty", !i.value);
+    const d = i.value ? parse(i.value) : null;
+    i.parentNode.querySelector(".dv").textContent = d ? `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()} (${WD[d.getDay()]})` : "날짜 선택";
+  });
   if (fin.value) { const minOut = key(addDays(parse(fin.value), CONFIG.MIN_DAYS)); fout.min = minOut; fout.max = key(addDays(parse(fin.value), CONFIG.MAX_DAYS)); if (fout.value && fout.value < minOut) fout.value = ""; }
   renderCheck();
 }
@@ -1547,7 +1565,7 @@ const STAYS = {
       ["PRIVATE", "실습 후 온전한 쉼", "1인실은 방마다 개별 도어락이 있어 바쁜 하루 끝에 나만의 공간에서 쉴 수 있어요"],
       ["SIMPLE", "따로 챙길 비용이 적어요", "공과금과 관리비, 인터넷이 임대료에 모두 포함되어 있어요"]
     ],
-    info: [["가까운 병원", "강릉의료원 차로 약 5분<br>강릉동인병원 차로 약 7분<br>강릉아산병원 차로 약 10~15분"], ["이용 기간", "최소 6박 ~ 최대 6개월"], ["임대료", "한 달 기준 약 40~65만 원 (예시 금액)<br>지내시는 기간에 따라 인하해 드려요"], ["보증금", "10~30만 원"]],
+    info: [["가까운 병원", "강릉의료원 차로 약 5분<br>강릉동인병원 차로 약 7분<br>강릉아산병원 차로 약 10~15분"], ["이용 기간", "최소 6박 ~ 최대 6개월"], ["임대료", "지내시는 기간에 따라 달라져요<br>입주 가능일에서 기간을 고르시면 보여요"], ["보증금", "10~30만 원"]],
     faq: ["강릉 병원 실습으로 방문하는데 지내기 괜찮을까요?", "며칠부터 지낼 수 있나요?", "임대료 말고 따로 드는 비용이 있나요?", "무엇을 챙겨 가야 하나요?", "한 달 넘게 지내면 임대료는 어떻게 내나요?"]
   },
   business: {
@@ -1573,7 +1591,7 @@ const STAYS = {
       ["KITCHEN", "직접 해 먹는 하루", "공용 주방에 인덕션과 에어프라이기, 식기까지 갖춰져 있어 장을 봐 와서 편하게 요리할 수 있어요"],
       ["ROOFTOP", "노을 지는 옥상정원", "하루를 마무리하는 저녁에는 옥상정원에서 강릉의 하늘을 바라보세요"]
     ],
-    info: [["이용 기간", "최소 6박 ~ 최대 6개월<br>일주일 살기도, 한 달 살기도 가능해요"], ["임대료", "한 달 기준 약 40~65만 원 (예시 금액)<br>지내시는 기간에 따라 인하해 드려요"], ["임대료 포함", "공과금, 관리비, 인터넷, 공용 비품"], ["준비물", "침구류와 개인 위생용품(수건, 세면도구 등)은 따로 챙겨 와 주세요"]],
+    info: [["이용 기간", "최소 6박 ~ 최대 6개월<br>일주일 살기도, 한 달 살기도 가능해요"], ["임대료", "지내시는 기간에 따라 달라져요<br>입주 가능일에서 기간을 고르시면 보여요"], ["임대료 포함", "공과금, 관리비, 인터넷, 공용 비품"], ["준비물", "침구류와 개인 위생용품(수건, 세면도구 등)은 따로 챙겨 와 주세요"]],
     faq: ["쉐어하우스(셰어하우스)가 처음인데 지내기 괜찮을까요?", "며칠부터 지낼 수 있나요?", "차 없이 지내도 괜찮을까요?", "요리를 해 먹을 수 있나요?", "무엇을 챙겨 가야 하나요?"]
   },
   "short-term": {
@@ -1586,7 +1604,7 @@ const STAYS = {
       ["SHARE", "방은 각자, 생활은 함께", "방은 각자 쓰고 거실과 주방, 세탁실을 함께 사용해요"],
       ["MONTHLY", "월 단위 납부", "첫 달 임대료와 보증금을 입금하시면 입주가 확정되고, 이후에는 입주일 기준으로 매월 입금하시면 돼요"]
     ],
-    info: [["보증금", "10~30만 원"], ["임대료", "한 달 기준 약 40~65만 원 (예시 금액)<br>지내시는 기간에 따라 인하해 드려요"], ["임대료 포함", "공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품, 공용 복합기 사용"], ["이용 기간", "최소 6박 ~ 최대 6개월"], ["계약", "카카오톡·전화 상담 → 계약서 작성 → 결제 후 입주 확정"]],
+    info: [["보증금", "10~30만 원"], ["임대료", "지내시는 기간에 따라 달라져요<br>입주 가능일에서 기간을 고르시면 보여요"], ["임대료 포함", "공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품, 공용 복합기 사용"], ["이용 기간", "최소 6박 ~ 최대 6개월"], ["계약", "카카오톡·전화 상담 → 계약서 작성 → 결제 후 입주 확정"]],
     faq: ["숙박업소와는 어떻게 다른가요?", "임대료 말고 따로 드는 비용이 있나요?", "한 달 넘게 지내면 임대료는 어떻게 내나요?", "보증금은 언제 돌려받나요?", "지내다가 기간을 늘릴 수 있나요?"]
   },
   campus: {
@@ -1599,7 +1617,7 @@ const STAYS = {
       ["SHARE", "방은 각자, 생활은 함께", "방마다 개별 도어락이 있고, 거실과 주방, 세탁실은 함께 써요"],
       ["INCLUDED", "공과금 · 인터넷 포함", "공과금과 관리비, 인터넷, 공용 비품까지 임대료에 모두 포함되어 있어요"]
     ],
-    info: [["가까운 대학교", "강릉원주대학교 차로 약 10분<br>가톨릭관동대학교 차로 약 10분"], ["이용 기간", "최소 6박 ~ 최대 6개월<br>학기 중 거주, 단기 수강·계절학기 기간에도 지낼 수 있어요"], ["임대료", "한 달 기준 약 40~65만 원 (예시 금액)<br>지내시는 기간에 따라 인하해 드려요"], ["보증금", "10~30만 원"]],
+    info: [["가까운 대학교", "강릉원주대학교 차로 약 10분<br>가톨릭관동대학교 차로 약 10분"], ["이용 기간", "최소 6박 ~ 최대 6개월<br>학기 중 거주, 단기 수강·계절학기 기간에도 지낼 수 있어요"], ["임대료", "지내시는 기간에 따라 달라져요<br>입주 가능일에서 기간을 고르시면 보여요"], ["보증금", "10~30만 원"]],
     faq: ["대학생도 지낼 수 있나요? 기숙사·자취방·원룸 대신 지내도 괜찮을까요?", "며칠부터 지낼 수 있나요?", "임대료 말고 따로 드는 비용이 있나요?", "차 없이 지내도 괜찮을까요?", "무엇을 챙겨 가야 하나요?"]
   },
   moving: {
@@ -1612,7 +1630,7 @@ const STAYS = {
       ["BASE", "강릉역에서 5분, 정착의 시작", "강릉역에서 걸어서 5분 거리라 이사 전후로 오가기 편하고, 강릉시청은 차로 약 8분 거리예요"],
       ["INCLUDED", "공과금 · 인터넷 포함", "공과금과 관리비, 인터넷까지 임대료에 포함되어 있어 정착 준비 중에도 부담이 적어요"]
     ],
-    info: [["이용 기간", "최소 6박 ~ 최대 6개월<br>이사 일정, 인테리어 기간에 맞춰 계약해요"], ["보증금", "10~30만 원"], ["임대료", "한 달 기준 약 40~65만 원 (예시 금액)<br>지내시는 기간에 따라 인하해 드려요"], ["임대료 포함", "공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품"]],
+    info: [["이용 기간", "최소 6박 ~ 최대 6개월<br>이사 일정, 인테리어 기간에 맞춰 계약해요"], ["보증금", "10~30만 원"], ["임대료", "지내시는 기간에 따라 달라져요<br>입주 가능일에서 기간을 고르시면 보여요"], ["임대료 포함", "공과금(전기·수도·난방), 관리비, 인터넷, 공용 비품"]],
     faq: ["강릉으로 이사 오기 전 집 구하는 동안 지낼 수 있나요?", "며칠부터 지낼 수 있나요?", "임대료 말고 따로 드는 비용이 있나요?", "한 달 넘게 지내면 임대료는 어떻게 내나요?", "보증금은 언제 돌려받나요?"]
   }
 };
